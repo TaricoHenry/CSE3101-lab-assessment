@@ -1,0 +1,35 @@
+{# main pg for my to do app #}
+{# basically loop through all the tasks we pulled from the DB #}
+{# and show the name status and what we can do with each one #}
+
+{# grab the styling and nav from base #}
+{% extends "tasks/base.html" %}
+
+{# throw the list into the content block #}
+{% block content %}
+    <h1>All tasks</h1>
+    <ul>
+        {# tasks is what i passed in from the view and task is one record #}
+        {% for task in tasks %}
+            <li>
+                {# use the title as the link and pass the id to pull the details #}
+                <strong><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></strong>
+                {# chk bx ticked so show completed in green #}
+                {% if task.completed %}
+                    <span class="status done">Completed</span>
+                {% else %}
+                    {# still have this one to do #}
+                    <span class="status waiting">Incomplete</span>
+                {% endif %}
+                {# same id for both links just diff urls #}
+                <div class="actions">
+                    <a href="{% url 'task_update' task.pk %}">Edit</a>
+                    <a class="delete" href="{% url 'task_delete' task.pk %}">Delete</a>
+                </div>
+            </li>
+        {# no records in the DB as yet so show this msg #}
+        {% empty %}
+            <li>No tasks yet. Add your first task.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

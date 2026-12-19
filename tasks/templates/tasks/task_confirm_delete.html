@@ -1,0 +1,22 @@
+{# lil sanity check before we dump a row from the DB #}
+{# clicking delete on the list just brings us here #}
+{# still have to hit confirm to actually delete the task #}
+
+{# same base pg #}
+{% extends "tasks/base.html" %}
+
+{# throw the confirm msg into the content block #}
+{% block content %}
+    <h1>Delete task</h1>
+    {# pull the name so we can double check we picked the right task #}
+    <p>Delete “{{ task.title }}”?</p>
+    {# POST to the same addy we used to get here #}
+    <form method="post">
+        {# std csrf token for the POST rq #}
+        {% csrf_token %}
+        {# this btn actually submits the form #}
+        <button class="confirm" type="submit">Confirm deletion</button>
+        {# changed my mind so just go back to the list #}
+        <a href="{% url 'task_list' %}">Cancel</a>
+    </form>
+{% endblock %}

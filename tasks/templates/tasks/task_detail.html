@@ -1,0 +1,30 @@
+{# this is the pg we get when we click on a task name #}
+{# now we can see the notes and when we added the task #}
+{# instead of putting all that stuff on the main pg #}
+
+{# pull in my base pg #}
+{% extends "tasks/base.html" %}
+
+{# just dealing with the one task i picked #}
+{% block content %}
+    {# set the heading to the task name #}
+    <h1>{{ task.title }}</h1>
+    {# notes are optional so set a default msg and keep any line breaks #}
+    <p>{{ task.description|default:"No description provided."|linebreaksbr }}</p>
+    {# same completed flag and colours from the list pg #}
+    <p>
+        Status:
+        {% if task.completed %}
+            <span class="status done">Completed</span>
+        {% else %}
+            <span class="status waiting">Incomplete</span>
+        {% endif %}
+    </p>
+    {# format the date and time so we get something like 18 Dec 2026, 14:30:00 #}
+    <p>Created: {{ task.created_at|date:"j M Y, H:i:s" }}</p>
+    {# pass the id for this task to edit or delete #}
+    <div class="actions">
+        <a href="{% url 'task_update' task.pk %}">Edit</a>
+        <a class="delete" href="{% url 'task_delete' task.pk %}">Delete</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+# My git ignore file
+# should not store all the env and secret stuff in git but this is just a lab.
+.env
+.env.*
+.venv/
+.conda/
+.pgdata
+
+# Ignor dumb py files that py creates when it does imports
+__pycache__/
+*.py[cod]
+
+# ignore dumb file that Finder creates on MAC
+.DS_Store

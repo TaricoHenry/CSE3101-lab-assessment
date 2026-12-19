@@ -1,0 +1,100 @@
+{# basically all the stuff i want on every pg goes here #}
+{# the app name the links and of course the lil bit of styling #}
+{# so if i wanna switch up a colour i just do it here once #}
+<!doctype html>
+{# set language to english #}
+<html lang="en">
+<head>
+    {# utf8 so we can show the lil tick next to the app name #}
+    <meta charset="utf-8">
+    {# use the actual width of the screen on mobile #}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {# name for the tab #}
+    <title>Tarico To- Do App</title>
+    {# all my css is here since its just a few pgs #}
+    <style>
+        /* light blue bg for the whole pg */
+        body {
+            /* auto to centre the pg and a lil padding on either side */
+            max-width: 42rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            background: #eaf7ff;
+            color: #183447;
+            font: 1rem/1.5 system-ui, sans-serif;
+            /* wrap long titles so they dont run off the pg */
+            overflow-wrap: anywhere;
+        }
+
+        /* app name and the green tick */
+        header { font-size: 1.6rem; font-weight: bold; }
+        .tick { color: #137444; }
+        /* leave some space between edit and delete */
+        nav { margin: 1rem 0; }
+        a { color: #125984; text-underline-offset: 3px; }
+        nav a, .actions a { margin-right: 1rem; }
+
+        /* white box for the actual pg content */
+        main { padding: 1.25rem; background: white; border-radius: 12px; }
+        h1 { font-size: 1.35rem; margin: 0 0 1rem; }
+        /* get rid of the std bullets and put a line between tasks */
+        ul { list-style: none; margin: 0; padding: 0; }
+        li { border-top: 1px solid #d6e7f1; padding: 1rem 0; }
+        li:last-child { padding-bottom: 0; }
+        .actions { margin-top: 0.5rem; }
+
+        /* green if done and yellow if we still have stuff to do */
+        .status { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.9rem; }
+        .done { background: #d6f6e1; color: #165c32; }
+        .waiting { background: #fff1a8; color: #654900; }
+
+        /* let the title and notes take up the width of the form */
+        input[type=text], textarea {
+            display: block;
+            width: 100%;
+            /* count the padding and border in that 100% as well */
+            box-sizing: border-box;
+            padding: 0.5rem;
+            border: 1px solid #7795a8;
+            border-radius: 5px;
+            font: inherit;
+        }
+        /* a lil more space to type the notes */
+        textarea { height: 8rem; }
+        input[type=checkbox] { accent-color: #137444; }
+
+        /* same green for add and save */
+        button, .add {
+            background: #137444;
+            color: white;
+            padding: 0.45rem 0.9rem;
+            border: none;
+            border-radius: 6px;
+            font: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        /* space before cancel and of course red for delete and any errors */
+        button { margin-right: 1rem; }
+        .delete, .errorlist { color: #b4232d; }
+        .errorlist li { border: none; padding: 0; }
+        /* switch the confirm btn to red since this one actually deletes the task */
+        .confirm { background: #b4232d; }
+    </style>
+</head>
+<body>
+    {# tick is just for looks so let the screen reader skip it #}
+    <header><span class="tick" aria-hidden="true">✓</span> Tarico To- Do App</header>
+    <nav>
+        {# grab the addy by the name we set in urls.py #}
+        <a href="{% url 'task_list' %}">All tasks</a>
+        {# jump to the blank form #}
+        <a class="add" href="{% url 'task_create' %}">Add task</a>
+    </nav>
+    <main>
+        {# this is where the stuff from each of the other pgs goes #}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

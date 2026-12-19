@@ -1,0 +1,22 @@
+{# one form for both add and edit #}
+{# basically the view decides if we get a blank form or one with the vals from the DB #}
+{# so no need to do this whole thing twice #}
+
+{# grab the std layout #}
+{% extends "tasks/base.html" %}
+
+{# heading is either Add task or Edit task depending on which func we came from #}
+{% block content %}
+    <h1>{{ heading }}</h1>
+    {# left out action so the POST rq goes right back to the same addy #}
+    <form method="post">
+        {# pass the csrf token so django can verify the POST rq #}
+        {% csrf_token %}
+        {# as_p does the labels fields and error msgs for us #}
+        {{ form.as_p }}
+        {# save sends the vals back and only sends the chk bx if we ticked it #}
+        <button type="submit">Save</button>
+        {# just jump back to the list no need to submit anything #}
+        <a href="{% url 'task_list' %}">Cancel</a>
+    </form>
+{% endblock %}
